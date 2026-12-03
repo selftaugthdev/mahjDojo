@@ -12,6 +12,21 @@ public enum PlayerSeat: String, Codable, CaseIterable, Sendable {
         case .north: .east
         }
     }
+
+    public var opposite: PlayerSeat {
+        switch self {
+        case .east: .west
+        case .south: .north
+        case .west: .east
+        case .north: .south
+        }
+    }
+
+    public func advanced(by offset: Int) -> PlayerSeat {
+        let seats = Self.allCases
+        let index = seats.firstIndex(of: self)!
+        return seats[(index + offset % seats.count + seats.count) % seats.count]
+    }
 }
 
 public struct RulesetVersion: Codable, Hashable, Sendable {
@@ -32,23 +47,62 @@ public struct PlayerHand: Codable, Equatable, Sendable {
     }
 }
 
-public struct ExposedGroup: Codable, Equatable, Identifiable, Sendable {
-    public let id: UUID
-    public let tiles: [TileInstance]
-    public let sourceSeat: PlayerSeat?
-    public init(id: UUID = UUID(), tiles: [TileInstance], sourceSeat: PlayerSeat?) {
-        self.id = id
-        self.tiles = tiles
-        self.sourceSeat = sourceSeat
+public struct ExposedGroupID: StableIdentifier {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+}
+
+public enum ExposedGroupKind: String, Codable, CaseIterable, Sendable {
+    case pung, kong, quint, sextet
+
+    public var tileCount: Int {
+        switch self {
+        case .pung: 3
+        case .kong: 4
+        case .quint: 5
+        case .sextet: 6
+        }
+    }
+
+    public init?(tileCount: Int) {
+        guard let value = Self.allCases.first(where: { $0.tileCount == tileCount }) else { return nil }
+        self = value
     }
 }
 
+public struct ExposedGroup: Codable, Equatable, Identifiable, Sendable {
+    public let id: ExposedGroupID
+    public let kind: ExposedGroupKind
+    public let tiles: [TileInstance]
+    public let sourceSeat: PlayerSeat?
+    public let claimedTileID: TileInstanceID?
+
+    public init(
+        id: ExposedGroupID,
+        kind: ExposedGroupKind,
+        tiles: [TileInstance],
+        sourceSeat: PlayerSeat?,
+        claimedTileID: TileInstanceID?
+    ) {
+        self.id = id
+        self.kind = kind
+        self.tiles = tiles
+        self.sourceSeat = sourceSeat
+        self.claimedTileID = claimedTileID
+    }
+}
+
+public struct DiscardID: StableIdentifier {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+}
+
 public struct DiscardRecord: Codable, Equatable, Identifiable, Sendable {
-    public let id: UUID
+    public let id: DiscardID
     public let tile: TileInstance
     public let seat: PlayerSeat
     public let sequence: Int
-    public init(id: UUID = UUID(), tile: TileInstance, seat: PlayerSeat, sequence: Int) {
+    public init(id: DiscardID, tile: TileInstance, seat: PlayerSeat, sequence: Int) {
         self.id = id
         self.tile = tile
         self.seat = seat
@@ -90,4 +144,3 @@ public struct PatternGroup: Codable, Equatable, Sendable {
         self.constraint = constraint
     }
 }
-

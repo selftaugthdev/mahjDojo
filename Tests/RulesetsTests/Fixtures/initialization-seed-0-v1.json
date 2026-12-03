@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "ruleset": { "identifier": "american-practice", "revision": 1 },
+  "seed": "0x0000000000000000",
+  "dealerSelection": "fixed-east",
+  "shuffle": "fisher-yates-descending-splitmix64-modulo-index",
+  "deal": "three-four-tile-packets-then-dealer-two-others-one",
+  "hands": {
+    "east": ["dots-8-2", "bams-9-4", "craks-2-2", "joker-8", "craks-5-1", "dots-8-1", "craks-6-2", "wind-south-1", "dots-4-4", "wind-east-2", "craks-3-1", "dots-4-1", "bams-4-4", "bams-1-1"],
+    "south": ["bams-2-3", "dots-9-3", "flower-3", "bams-7-3", "dragon-white-2", "wind-south-3", "bams-6-4", "bams-6-3", "dots-1-3", "dragon-green-4", "flower-2", "craks-1-4", "bams-1-2"],
+    "west": ["craks-5-2", "bams-1-4", "bams-9-1", "joker-2", "dragon-white-3", "bams-9-2", "craks-6-4", "flower-8", "bams-5-1", "bams-8-1", "craks-3-4", "dots-2-1", "craks-4-4"],
+    "north": ["bams-2-2", "dots-7-4", "dots-5-3", "craks-8-3", "bams-9-3", "craks-8-1", "craks-7-4", "dots-4-3", "flower-1", "dots-7-3", "wind-east-3", "dragon-white-4", "dots-6-3"]
+  },
+  "wallCount": 99,
+  "wallPrefix": ["bams-6-1", "wind-north-1", "joker-5", "craks-7-1", "flower-5", "craks-1-3", "bams-5-2", "dots-3-2", "dragon-green-3", "bams-6-2"],
+  "wallSuffix": ["craks-2-4", "wind-south-4", "wind-east-4"]
+}

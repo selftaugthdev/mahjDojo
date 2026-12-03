@@ -20,7 +20,7 @@ struct RootTabView: View {
 }
 
 private struct TodayView: View {
-    private let sampleTiles: [TileIdentity] = [.suited(.bams, rank: 1), .suited(.dots, rank: 5), .dragon(.red), .flower(index: 1), .joker]
+    private let sampleTiles: [TileIdentity] = [.suited(.bams, rank: 1), .suited(.dots, rank: 5), .dragon(.red), .flower, .joker]
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: MahjSpacing.large) {
@@ -65,4 +65,3 @@ private struct PlaceholderFeatureView: View {
         }
     }
 }
-

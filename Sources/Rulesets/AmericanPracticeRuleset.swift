@@ -7,7 +7,7 @@ public enum AmericanPracticeRuleset {
         var tiles: [TileInstance] = []
         func append(_ identity: TileIdentity, copies: Int) {
             for copy in 1...copies {
-                let id = TileInstanceID(rawValue: "\(identity.accessibilityName.replacingOccurrences(of: " ", with: "-"))-\(copy)")
+                let id = TileInstanceID(rawValue: "\(identity.code)-\(copy)")
                 tiles.append(TileInstance(id: id, identity: identity))
             }
         }
@@ -16,9 +16,16 @@ public enum AmericanPracticeRuleset {
         }
         for wind in Wind.allCases { append(.wind(wind), copies: 4) }
         for dragon in Dragon.allCases { append(.dragon(dragon), copies: 4) }
-        for index in 1...8 { append(.flower(index: index), copies: 1) }
+        for index in 1...8 {
+            tiles.append(
+                TileInstance(
+                    id: TileInstanceID(rawValue: "flower-\(index)"),
+                    identity: .flower,
+                    artworkVariant: "flower-\(index)"
+                )
+            )
+        }
         append(.joker, copies: 8)
         return tiles
     }
 }
-

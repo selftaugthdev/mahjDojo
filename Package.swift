@@ -20,6 +20,6 @@ let package = Package(
         .testTarget(name: "CoreTests", dependencies: ["Core"]),
         .testTarget(name: "DomainTests", dependencies: ["Domain"]),
         .testTarget(name: "GameEngineTests", dependencies: ["GameEngine", "Domain"]),
-        .testTarget(name: "RulesetsTests", dependencies: ["Rulesets", "Domain"]),
+        .testTarget(name: "RulesetsTests", dependencies: ["Rulesets", "Domain"], resources: [.process("Fixtures")]),
     ]
 )
