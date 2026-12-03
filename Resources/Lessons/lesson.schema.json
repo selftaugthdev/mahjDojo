@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mahjdojo.com/schemas/lesson-v1.json",
+  "title": "MahjDojo Lesson v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "contentVersion", "rulesetVersion", "titleKey", "estimatedMinutes", "skillIDs", "components"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]+$" },
+    "contentVersion": { "type": "integer", "minimum": 1 },
+    "rulesetVersion": { "type": "string" },
+    "titleKey": { "type": "string" },
+    "estimatedMinutes": { "type": "integer", "minimum": 1, "maximum": 10 },
+    "skillIDs": { "type": "array", "items": { "type": "string" }, "minItems": 1, "uniqueItems": true },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "type"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "enum": ["text", "illustration", "interactiveTiles", "multipleChoice", "selectTile", "dragDrop", "buildHand", "guidedScenario", "knowledgeCheck", "summary"] },
+          "payload": { "type": "object" },
+          "ruleReferences": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}
+

@@ -1,0 +1,25 @@
+.DS_Store
+.build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+MahjDojo.xcodeproj/
+
+# Local Apple and service configuration
+*.xcconfig
+!*.example.xcconfig
+GoogleService-Info.plist
+*.mobileprovision
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+Secrets/
+*.pem
+*.p12
+
+# Tooling and test output
+.swiftpm/
+*.xcresult
+coverage/

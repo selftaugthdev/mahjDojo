@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mahjdojo.com/schemas/hand-pattern-set-v1.json",
+  "title": "MahjDojo Hand Pattern Set v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "rulesetVersion", "provenance", "patterns"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "rulesetVersion": { "type": "string" },
+    "provenance": { "enum": ["originalEducationalPractice", "licensedAnnualCard"] },
+    "licenseRecordID": { "type": ["string", "null"] },
+    "patterns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "titleKey", "concealed", "score", "groups"],
+        "properties": {
+          "id": { "type": "string" },
+          "titleKey": { "type": "string" },
+          "concealed": { "type": "boolean" },
+          "score": { "type": "integer", "minimum": 0 },
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["count", "constraint"],
+              "properties": {
+                "count": { "type": "integer", "minimum": 1, "maximum": 6 },
+                "constraint": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+

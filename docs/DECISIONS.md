@@ -1,0 +1,39 @@
+# Architecture Decision Record Index
+
+## ADR-001 — Native SwiftUI, iOS 18+
+
+**Decision:** Swift 6/SwiftUI with iOS/iPadOS 18 minimum.  
+**Why:** matches product requirements, accessibility/native interaction, and modern concurrency.  
+**Consequence:** future platforms receive their own UI and portable core conformance tests.
+
+## ADR-002 — Pure Swift engine and future port
+
+**Decision:** pure Swift now, no Rust/KMP infrastructure.  
+**Why:** fastest path to a high-quality Apple MVP with no FFI cost; JSON fixtures preserve a realistic Kotlin port path.  
+**Revisit:** funded Android commitment or proven duplicated-engine maintenance cost.
+
+## ADR-003 — Reducer plus append-only events
+
+**Decision:** actions validate into events applied to snapshots; replays retain seed/version/order.  
+**Why:** legality, auditability, save/resume, analysis, deterministic debugging.
+
+## ADR-004 — Local package plus generated Xcode project
+
+**Decision:** core modules are SwiftPM products; XcodeGen creates the thin app project. Generated `.xcodeproj` is ignored.  
+**Why:** readable project definition, portable tests, reduced merge churn.
+
+## ADR-005 — Annual data behind provider and legal gate
+
+**Decision:** `HandPatternProvider` carries ruleset version and provenance. Only original educational practice data may exist now.  
+**Why:** prevents copyrighted annual-card content from becoming coupled to gameplay.
+
+## ADR-006 — Local-first, adapters at boundaries
+
+**Decision:** core value precedes account creation; SwiftData/Firebase/RevenueCat are adapters added in later slices.  
+**Why:** offline mission, testability, account migration, and reduced lock-in.
+
+## ADR-007 — Do not instantiate empty modules
+
+**Decision:** document all target boundaries but add a build target only with a real vertical slice.  
+**Why:** preserves separation without ceremony or misleading placeholders.
+
