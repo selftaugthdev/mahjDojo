@@ -31,11 +31,13 @@ Target boundaries:
 - `Services`: authentication, analytics, flags, purchases, cloud adapters.
 - `Resources`: localized strings, JSON content, original artwork.
 
-Phase 0 instantiates only `Core`, `Domain`, `GameEngine`, `Rulesets`, and `DesignSystem`. New modules should be created when a vertical slice gives them real behavior.
+Phase 1A keeps the same targets. `GameEngine` owns portable state/event/projection/invariant contracts; `Rulesets` owns the American educational-practice reducer, inventory, exposure validation, and rules policy. New modules should be created only when a vertical slice gives them real behavior.
 
 ## State and data flow
 
 Views render immutable feature state and send intents. Feature models call use cases. Gameplay actions enter one ruleset reducer, which emits events applied to a snapshot and appended to an ordered log. Repositories persist versioned snapshots and logs. Analytics observes outcomes but never drives rules.
+
+`WinningHandValidating` is injected into the reducer. The production default rejects every declaration; Phase 1A tests use explicitly named test-only validators. This prevents a permissive placeholder from becoming a de facto hand evaluator before Phase 1B.
 
 Shared schemas use explicit `schemaVersion`, `rulesetVersion`, stable string IDs, ordered arrays, UTC timestamps, and JSON. SwiftData objects are adapter types rather than shared domain models.
 
@@ -62,4 +64,3 @@ Portability is protected by pure algorithms, documented RNG, JSON fixtures, stab
 - Bot/analysis hidden-information leakage: explicit player-view snapshots.
 - Module explosion: add targets only with owned behavior and tests.
 - Swift concurrency nondeterminism: keep reducer synchronous/pure; asynchronous orchestration cannot reorder committed actions.
-

@@ -37,3 +37,20 @@
 **Decision:** document all target boundaries but add a build target only with a real vertical slice.  
 **Why:** preserves separation without ceremony or misleading placeholders.
 
+## ADR-008 — Explicit educational-practice mechanics policy
+
+**Decision:** unresolved mechanics are disabled or named in `EducationalPracticePolicy`; blind passing is disabled in Phase 1A. Detailed secondary-supported mechanics remain traceable in the rule matrix.
+**Why:** implementation can progress without representing inference as an official ruling.
+**Consequence:** changing a policy requires source review, tests, and a ruleset revision.
+
+## ADR-009 — JavaScript-safe 64-bit values
+
+**Decision:** canonical JSON encodes seeds as fixed-width `0x` hexadecimal strings.
+**Why:** JavaScript numbers cannot losslessly represent every `UInt64`.
+**Consequence:** other platforms parse unsigned 64-bit strings and reproduce modulo-overflow semantics.
+
+## ADR-010 — Explicit digital claim responses
+
+**Decision:** all three eligible opponents respond to a discard before deterministic resolution; Mahjong outranks exposure, then counterclockwise seat distance applies.
+**Why:** networking/UI timing must never decide priority.
+**Status:** collection of explicit responses and equal-claim tie handling are educational-practice synchronization policies pending primary-source review.

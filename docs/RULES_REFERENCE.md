@@ -1,6 +1,6 @@
 # American Mahjong Rules Reference
 
-**Status:** Phase 0 research baseline; not yet sufficient for production adjudication.  
+**Status:** Phase 1A educational-practice mechanics implemented; not official-compliance certified.
 **Ruleset:** `american-practice`, revision 1.  
 **Reviewed:** 2026-12-03.
 
@@ -17,7 +17,9 @@ Research links:
 - [NMJL terms](https://www.nationalmahjonggleague.org/terms_and_privacy.aspx) grants no implied product/content license.
 - [American Mah-Jongg Association rules](https://www.americanmahjonggassociation.com/american-mah-jongg-rules) and its [Charleston guide](https://guide.americanmahjonggassociation.com/how-to-play-american-mah-jongg/the-charleston/) are secondary working references, not authority over NMJL play.
 
-## Provisionally verified baseline
+Detailed traceability is maintained in `RULE_VERIFICATION_MATRIX.md`. The official website confirms that *Mah Jongg Made Easy* was revised in 2024, but detailed current rule text was not accessible during Phase 1A. Secondary citations are not silently promoted to official status.
+
+## Implemented Phase 1A mechanics
 
 - The common playing set has 152 tiles: four each of 1–9 in dots, bams, and craks; four each of four winds and three dragons; eight flowers; eight jokers.
 - Four seats play counterclockwise. East begins with 14 tiles; other players begin with 13.
@@ -27,7 +29,9 @@ Research links:
 - A concealed hand cannot expose intermediate groupings; its final winning tile may be called when the pattern permits.
 - A win is exactly a valid, authorized pattern under the selected provider/ruleset. Wall exhaustion completes the hand without a winner.
 
-These are implementation hypotheses pending direct review of the current official rulebook by a qualified American Mahjong rules expert. No official annual winning patterns are recorded here.
+The engine additionally implements deterministic logical dealing, simultaneous Charleston commitments, an explicit optional-second vote, courtesy negotiation, structural claims, joker exchange, state conservation, restricted player projections, and event replay. Full winning validation is injected; the production default rejects all declarations until Phase 1B.
+
+These are secondary-supported or educational-practice mechanics pending direct review of the current official rulebook by a qualified American Mahjong rules expert. No official annual winning patterns are recorded here.
 
 ## Ambiguities requiring authoritative resolution
 
@@ -40,6 +44,8 @@ These are implementation hypotheses pending direct review of the current officia
 - Sextets and pattern constructs only if present in an authorized provider.
 - Current rulebook revision and changes introduced by annual bulletins.
 
+Phase 1A disables blind passing rather than guessing at its exact information flow. Dead hands, physical call-window timing, misnamed discards, exposure correction, multiple simultaneous Mahjong ties, and scoring remain unimplemented.
+
 ## Standard versus house/tournament rules
 
 House conventions (wall construction rituals, table etiquette, betting, informal take-backs) and tournament penalties must be separate configurations, never silently described as standard rules. The MVP targets documented NMJL-style social rules with digital-only adaptations explicitly listed. Tournament behavior is out of scope unless later approved.
@@ -47,4 +53,3 @@ House conventions (wall construction rituals, table etiquette, betting, informal
 ## Required sign-off before Phase 2 completion
 
 Acquire the current official rulebook and relevant bulletins; create a rule-by-rule traceability matrix with page/ruling references; send unresolved cases to NMJL; obtain review from at least one experienced independent instructor; encode each resolved rule as tests before production use.
-

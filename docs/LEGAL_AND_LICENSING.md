@@ -16,6 +16,8 @@ Therefore:
 
 Development uses independently authored, counsel-reviewed educational patterns identified as `american-practice`. Practice patterns must be created without consulting a current annual card and stored with author/date/provenance.
 
+Phase 1A contains no winning pattern collection. Its test-only winning validator returns a synthetic identifier solely to exercise claim priority and state completion. It is not a hand definition and cannot ship as official content. The production validator rejects all Mahjong declarations until Phase 1B provides independently authored practice patterns.
+
 ## Other rights and compliance
 
 - Tile artwork, illustrations, copy, audio, and curriculum must be original or licensed with source records.
@@ -27,4 +29,3 @@ Development uses independently authored, counsel-reviewed educational patterns i
 ## Licensing gate
 
 Before enabling an annual provider: written counsel/founder approval; signed license stored outside the repo; dataset provenance; technical validation; feature-flag rollout; rollback; expiration behavior; tests preventing data exposure when unentitled or disabled.
-

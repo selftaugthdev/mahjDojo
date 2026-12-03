@@ -11,5 +11,8 @@
 
 Engine invariants include 152 unique physical instances, conservation of every tile, valid hand/exposure counts, one active phase/seat, monotonic sequences, no action after completion, and identical replay outputs. Property tests record failing seeds.
 
-CI gates: formatting/static checks when adopted, `swift test`, simulator build, focused UI tests, fixture compatibility, and documentation status. Performance budgets will cover reducer latency, bot turn latency, app launch, memory during long replays, and battery-conscious simulation. Instruments validates claims; no pass is recorded without execution.
+Phase 1A simulations use a test-only all-pass action policy, not a production bot. Each seed completes the Charleston, declines optional/courtesy passes, repeatedly chooses a legal discard, submits every claim pass, draws to exhaustion, checks conservation after every accepted action, then replays the full event log and compares state equality.
 
+Portable fixtures under `Tests/RulesetsTests/Fixtures` freeze SplitMix64 outputs and seed-zero shuffle/deal order. They are plain JSON intended for future Kotlin/TypeScript conformance runners.
+
+CI gates: formatting/static checks when adopted, `swift test`, simulator build, focused UI tests, fixture compatibility, and documentation status. Performance budgets will cover reducer latency, bot turn latency, app launch, memory during long replays, and battery-conscious simulation. Instruments validates claims; no pass is recorded without execution.

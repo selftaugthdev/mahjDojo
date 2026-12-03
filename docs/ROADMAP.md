@@ -1,20 +1,28 @@
 # Phased Roadmap and Acceptance Criteria
 
-## Phase 0 — Foundation (current)
+## Phase 0 — Foundation (complete)
 
 Documentation, risk/rules/licensing baseline, modular contracts, design tokens, app shell, and verified build. Accepted when all required docs exist; bundle/minimum OS are correct; package tests pass; simulator shell builds; no prohibited integrations/card data ship.
 
-## Phase 1 — First learning success
+## Phase 1A — Core rules engine (current)
 
-Local onboarding and a data-driven tile-recognition lesson vertical slice. Accepted when no-account first run reaches an interactive success; content loads from versioned localizable JSON; progress persists locally; VoiceOver/Dynamic Type pass; unit/UI tests and build pass.
+Inventory/conservation, deterministic initialization, Charleston/courtesy mechanics, draw/discard/claims, structural exposures, verified joker mechanics, legal actions, restricted player projections, snapshots, replay, and portable fixtures. Accepted by the Phase 1A criteria and documented verification matrix; no claim of full official compliance.
 
-## Phase 2 — Verified American practice engine
+## Phase 1B — Hand evaluation and validation
 
-Authoritative traceability, production reducer, tile wall/deal, Charleston, play, claims, jokers, original practice hand validation/scoring, save/replay. Accepted when expert-reviewed ambiguities are resolved or explicitly excluded; illegal actions are rejected; golden replay/save migration tests pass; randomized games preserve invariants and terminate deterministically.
+Original practice pattern grammar/provider, full hand-to-pattern compatibility, concealed/exposed restrictions, Phase 1A validator integration, scoring, and expert-reviewed fixtures. No official annual dataset without license.
 
-## Phase 3 — Complete single-player loop
+## Phase 2A — Computer opponents
+
+Beginner/intermediate/advanced deterministic policies over `PlayerVisibleState`. Accepted when bots cannot access hidden state, always select accepted actions, reproduce decisions from seeds, and meet performance/simulation targets.
+
+## Phase 2B — Complete playable game
 
 Four-seat adaptive gameplay UI, three fair bot levels, guided/assisted/independent modes, pause/resume. Accepted when full games complete on phone/iPad portrait/landscape; bots use only player-view state and legal actions; performance/accessibility budgets pass; simulation corpus reports no impossible state.
+
+## Phase 3 — First learning success
+
+Local onboarding and a data-driven tile-recognition lesson vertical slice. Accepted when no-account first run reaches an interactive success; content loads from versioned localizable JSON; progress persists locally; VoiceOver/Dynamic Type pass; unit/UI tests and build pass.
 
 ## Phase 4 — Training and skill profile
 
@@ -39,4 +47,3 @@ Conversational coaching and camera recognition only after core reliability. Acce
 ## Licensing-dependent annual card track
 
 Begins only with written permission. Acceptance requires recorded license/provenance, provider validation, legal sign-off, flag/entitlement tests, update/expiry plan, and zero unauthorized fallback content.
-
