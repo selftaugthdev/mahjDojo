@@ -111,6 +111,22 @@ final class HandEvaluationTests: XCTestCase {
         XCTAssertThrowsError(try engine.perform(.declareMahjong(seat: .east), on: invalidState))
     }
 
+    func testControlledEducationalDeclarationSimulationCorpus() throws {
+        let engine = try AmericanGameEngine.educationalPractice()
+        let winning = dotsStaircase()
+        let remainder = tiles.filter { candidate in !winning.contains(where: { winningTile in winningTile.id == candidate.id }) }
+        let hands = Dictionary(uniqueKeysWithValues: PlayerSeat.allCases.map { ($0, $0 == .east ? PlayerHand(concealedTiles: winning) : PlayerHand()) })
+        let validator = GameStateInvariantValidator(expectedInventory: tiles)
+        for seed in 0..<25 {
+            let offset = seed % remainder.count
+            let wall = Array(remainder.dropFirst(offset) + remainder.prefix(offset))
+            let state = GameSnapshot(rulesetVersion: AmericanPracticeRuleset.version, phase: .awaitingDiscard(.east), hands: hands, wall: wall)
+            let transition = try engine.perform(.declareMahjong(seat: .east), on: state)
+            XCTAssertEqual(transition.state.phase, .completed(.mahjong(winner: .east, patternID: "practice-dots-1234-pair5")))
+            XCTAssertTrue(validator.tileConservation(in: transition.state).isValid)
+        }
+    }
+
     func testReferenceSolverAgreesForConcretePattern() throws {
         let evaluator = try HandEvaluator(patterns: EducationalPracticePatternProvider.patterns)
         let pattern = EducationalPracticePatternProvider.patterns[0]
