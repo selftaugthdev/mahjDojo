@@ -16,6 +16,11 @@ public struct AmericanGameEngine: GameReducing, Sendable {
         self.winningValidator = winningValidator
     }
 
+    /// Explicit opt-in for the original educational dataset. The default initializer remains fail-closed.
+    public static func educationalPractice() throws -> AmericanGameEngine {
+        try AmericanGameEngine(winningValidator: EducationalWinningHandValidator())
+    }
+
     public func emptyState() -> GameSnapshot {
         GameSnapshot(rulesetVersion: AmericanPracticeRuleset.version)
     }

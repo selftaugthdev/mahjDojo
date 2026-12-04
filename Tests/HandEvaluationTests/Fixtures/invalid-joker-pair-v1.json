@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "rulesetVersion": { "identifier": "american-practice", "revision": 1 },
+  "datasetID": "mahjdojo-educational-practice-v1",
+  "caseID": "invalid-joker-pair",
+  "expectedExplanation": "jokerNotAllowedInPair",
+  "verificationStatus": "educationalPractice"
+}

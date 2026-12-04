@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mahjdojo.com/schemas/hand-pattern-set-v2.json",
+  "title": "MahjDojo Hand Pattern Dataset v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "datasetID", "rulesetVersion", "provenance", "patterns"],
+  "properties": {
+    "schemaVersion": { "const": 2 },
+    "datasetID": { "type": "string", "minLength": 1 },
+    "rulesetVersion": { "type": "object", "required": ["identifier", "revision"], "properties": { "identifier": { "type": "string" }, "revision": { "type": "integer", "minimum": 1 } } },
+    "provenance": { "enum": ["originalEducationalPractice", "licensedAnnualCard"] },
+    "licenseRecordID": { "type": ["string", "null"] },
+    "patterns": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/pattern" } }
+  },
+  "$defs": {
+    "pattern": {
+      "type": "object",
+      "required": ["id", "title", "educationalDescription", "difficulty", "skillTags", "concealed", "groups", "score", "provenance"],
+      "properties": {
+        "id": { "type": "string" }, "title": { "type": "string" }, "educationalDescription": { "type": "string" },
+        "difficulty": { "type": "string" }, "skillTags": { "type": "array", "items": { "type": "string" } },
+        "concealed": { "type": "boolean" }, "score": { "type": "integer", "minimum": 0 }, "provenance": { "enum": ["originalEducationalPractice", "licensedAnnualCard"] },
+        "groups": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/group" } }
+      }
+    },
+    "group": {
+      "type": "object",
+      "required": ["id", "count", "kind", "constraint", "jokerPolicy", "exposurePolicy", "minimumNaturalTiles"],
+      "properties": {
+        "id": { "type": "string" }, "count": { "type": "integer", "minimum": 1, "maximum": 6 },
+        "kind": { "enum": ["single", "pair", "pung", "kong", "quint", "sextet"] },
+        "constraint": { "type": "object" }, "jokerPolicy": { "enum": ["prohibited", "groupsOfThreeOrMore"] },
+        "exposurePolicy": { "enum": ["concealedOrExposed", "concealedOnly"] }, "minimumNaturalTiles": { "type": "integer", "minimum": 0, "maximum": 6 }
+      }
+    }
+  }
+}

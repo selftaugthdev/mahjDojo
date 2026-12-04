@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "rulesetVersion": { "identifier": "american-practice", "revision": 1 },
+  "datasetID": "mahjdojo-educational-practice-v1",
+  "patternID": "practice-dots-1234-pair5",
+  "provenance": "originalEducationalPractice",
+  "expectedTileCount": 14,
+  "expectedStatus": "validWinningHand"
+}
