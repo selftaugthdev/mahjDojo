@@ -4,6 +4,10 @@
 **Ruleset:** `american-practice`, revision 1.  
 **Reviewed:** 2026-12-03.
 
+## Phase 1B evaluation boundary
+
+Secondary references consistently describe a winning American hand as exactly 14 tiles and prohibit jokers in singles and pairs; these remain secondary-supported in the matrix ([AMJA FAQ](https://www.americanmahjonggassociation.com/faq), accessed 2026-12-04). Phase 1B implements those mechanics only in original educational patterns. Group sizes, suit/identity relationships, exposure policy, and educational scores are dataset declarations, not claims about any annual card.
+
 ## Source hierarchy
 
 1. National Mah Jongg League (NMJL), current *Mah Jongg Made Easy* and official annual bulletins/cards, acquired lawfully.

@@ -1,44 +1,44 @@
 # Implementation Status
 
-**Phase:** 1A — Core American Mahjong rules engine
-**Updated:** 2026-12-03
+**Phase:** 1B — Hand evaluation and pattern intelligence
+**Updated:** 2026-12-04
+**Branch:** `feature/phase-1b-hand-evaluation`
 
 ## Completed
 
-- Git initialized; Phase 0 committed on `main`; development branch `feature/phase-1a-rules-engine` created.
-- 152-tile inventory validation, unique physical IDs, shared flower identity/art variants, and dragon suit associations.
-- Lossless `PortableUInt64`, frozen SplitMix64 output, deterministic Fisher–Yates shuffle, dealer configuration, logical deal, and four-seat state.
-- Explicit Charleston passes, hidden simultaneous commitments, optional-second vote, courtesy negotiation/transfer, and joker pass rejection. Blind passing is intentionally disabled.
-- Dealer first discard, draw/discard loop, wall exhaustion, explicit claim windows, all-pass advancement, structural exposures, claim priority, and draw skipping after claims.
-- Joker structural restrictions, discarded-joker rejection, and exposed-joker exchange during the acting player's discard phase.
-- Central legal-action descriptors and stable educational rejection codes.
-- Authoritative snapshots versus restricted `PlayerVisibleState` projections.
-- Tile conservation across wall, concealed hands, exposures, discards, and pending transfers.
-- Versioned event envelopes, deterministic replay, compatibility validation, and portable JSON codec.
-- Cross-platform RNG and seed-zero initialization fixtures.
-- Rule verification matrix separating official, secondary, practice, and unresolved behavior.
+- Pure `HandEvaluation` SwiftPM module with no UI, cloud, or persistence dependencies.
+- Versioned pattern grammar with group kinds, exact identities, suit references, associated dragons, exposure policy, joker policy, natural minima, provenance, and educational metadata.
+- Dataset validation and JSON loading through `HandPatternDataset` / `JSONHandPatternProvider`.
+- Original `mahjdojo-educational-practice-v1` provider with three independently authored patterns. No annual-card content is present.
+- Exhaustive deterministic exact solver over physical tile subsets with canonical output.
+- Exact joker allocation: jokers are forbidden in singles/pairs and only substitute within eligible groups of three or more.
+- Existing exposure compatibility and concealed-pattern restrictions.
+- Partial evaluation with missing-slot, matched-natural, matched-joker, unmatched-tile, and explanation metrics.
+- Deterministic candidate ranking, visible-tile availability bounds, and candidate-relative tile contribution analysis.
+- Educational winning validator and explicit `AmericanGameEngine.educationalPractice()` integration. Default engine remains fail-closed.
+- Portable schema v2, metadata fixture, JSON round trips, rack permutation invariance, independent reference checks, and benchmark coverage.
 
 ## Explicitly not implemented
 
-Full hand-pattern evaluation/scoring, official annual-card data, blind-pass semantics, dead-hand declarations/penalties, misnamed discards, physical racking timing, multiple simultaneous Mahjong tie clarification, dealer rotation across hands, production bots, gameplay UI, persistence adapters, Firebase, RevenueCat, AI, and camera recognition.
-
-The production `NoWinningHandValidator` rejects every Mahjong declaration. Test-only validators exercise priority and completion without defining a purported official hand.
+- Official annual-card provider or annual combinations.
+- Official scoring, payment, dead-hand penalties, declaration penalties, or expert sign-off.
+- Probability of winning, draw-count prediction, production discard strategy, bot policy, or strategic recommendation.
+- Pattern notation copied from any commercial card.
+- Optimized/memoized solver; the current exhaustive search is intentionally small-hand and auditable.
 
 ## Verification record
 
-- Focused rules-engine suite: passed after the Phase 1A implementation, including 50 deterministic full-wall simulations.
-- Observed simulation metrics: 50 seeds, 26,050 accepted actions, 31,300 events, zero invariant failures; every final event log replayed to the direct state.
-- `swift test`: 35 tests passed with zero failures.
-- `xcodegen generate`: passed; the generated project remains ignored as intended.
-- Generic iOS Simulator build: passed with `CODE_SIGNING_ALLOWED=NO` (`** BUILD SUCCEEDED **`).
-- The only emitted warning was the expected App Intents metadata skip because the shell has no App Intents dependency.
+- Phase 1A baseline before changes: 35 tests passed; 50 seeds, 26,050 actions, 31,300 events, zero invariant failures.
+- Phase 1B focused suite: 10 tests passed with zero failures, including XCTest exact-evaluation benchmark.
+- Observed exact benchmark: 0.007 seconds average over 10 measured iterations on the managed Apple Silicon development host; see `HAND_EVALUATION_BENCHMARKS.md`.
+- Full Swift package suite: 45 tests passed with zero failures (35 Phase 1A regression tests plus 10 Phase 1B tests).
+- `xcodegen generate`: passed.
+- Generic iOS Simulator build: passed with `CODE_SIGNING_ALLOWED=NO` (`** BUILD SUCCEEDED **`). Warnings were the expected App Intents metadata skip and a simulator runtime duplicate-class diagnostic.
 
-## Open rules and blockers
+## Rules and licensing boundary
 
-- Acquire and review *Mah Jongg Made Easy* revised 2024 and applicable bulletins; the detailed official text is not accessible through the official website.
-- Resolve blind pass, exact courtesy availability, claim-window closure, simultaneous Mahjong ties, dead hands, exposure corrections, joker/dead-hand edges, dealer rotation, and scoring with primary sources and expert review.
-- Annual-card functionality remains legally blocked until written commercial permission and dataset provenance exist.
+The evaluator uses only original educational practice patterns. Secondary sources support exactly-14-tile wins and the no-joker-single/pair rule, but detailed official pattern/scoring behavior remains unavailable for release certification. Written NMJL authorization and provenance are still required before an official provider can exist.
 
 ## Recommended next phase
 
-Phase 1B: independently authored educational-practice pattern grammar, provider implementation, hand-to-pattern evaluation, concealed/exposed compatibility, winning declarations, scoring, and expert-reviewed portable fixtures. Do not start without founder approval.
+Phase 2A: deterministic information-scoped computer opponents over `PlayerVisibleState`, using the legal-action generator and the Phase 1B candidate metrics. Do not add annual-card content or cloud services without separate approval.

@@ -54,3 +54,15 @@
 **Decision:** all three eligible opponents respond to a discard before deterministic resolution; Mahjong outranks exposure, then counterclockwise seat distance applies.
 **Why:** networking/UI timing must never decide priority.
 **Status:** collection of explicit responses and equal-claim tie handling are educational-practice synchronization policies pending primary-source review.
+
+## ADR-011 — Pure HandEvaluation module
+
+**Decision:** hand grammar, dataset validation, exact/partial solver, ranking, availability, and contribution analysis live in a pure `HandEvaluation` target depending only on `Core` and `Domain`; the reducer receives an injected adapter.
+**Why:** keeps mathematical evaluation portable and testable while preventing pattern data from coupling into state transitions or UI.
+**Consequence:** official providers remain a separate legal/licensing decision; the default reducer validator remains fail-closed.
+
+## ADR-012 — Exhaustive small-hand constraint search
+
+**Decision:** Phase 1B uses deterministic backtracking over physical tile subsets with canonical output rather than a premature optimized solver.
+**Why:** American hands contain only 14 tiles, and auditable exact joker allocation is more important than speculative throughput.
+**Consequence:** benchmarked partial evaluation may need memoization after larger datasets exist; any optimization requires differential tests.

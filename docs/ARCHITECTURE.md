@@ -9,6 +9,7 @@ App → Features → Domain protocols
               ↘ DesignSystem
 Data / Services / platform adapters → Domain protocols
 Rulesets → GameEngine → Domain → Core
+HandEvaluation → Domain + Core
 BotEngine / AnalysisEngine / TrainingEngine / LearningEngine → Domain + engine contracts
 CoachingEngine and CameraEngine → service abstractions (post-core)
 ```
@@ -31,13 +32,13 @@ Target boundaries:
 - `Services`: authentication, analytics, flags, purchases, cloud adapters.
 - `Resources`: localized strings, JSON content, original artwork.
 
-Phase 1A keeps the same targets. `GameEngine` owns portable state/event/projection/invariant contracts; `Rulesets` owns the American educational-practice reducer, inventory, exposure validation, and rules policy. New modules should be created only when a vertical slice gives them real behavior.
+Phase 1B adds `HandEvaluation`, a pure constraint solver and dataset codec depending only on `Core` and `Domain`. `Rulesets` owns the explicit adapter that injects educational validation into the reducer. `GameEngine` remains independent of pattern data and continues to fail closed by default.
 
 ## State and data flow
 
 Views render immutable feature state and send intents. Feature models call use cases. Gameplay actions enter one ruleset reducer, which emits events applied to a snapshot and appended to an ordered log. Repositories persist versioned snapshots and logs. Analytics observes outcomes but never drives rules.
 
-`WinningHandValidating` is injected into the reducer. The production default rejects every declaration; Phase 1A tests use explicitly named test-only validators. This prevents a permissive placeholder from becoming a de facto hand evaluator before Phase 1B.
+`WinningHandValidating` is injected into the reducer. The production default rejects every declaration; `AmericanGameEngine.educationalPractice()` is the explicit opt-in for the original practice dataset. This prevents unauthorized or invalid datasets from becoming a de facto annual-card evaluator.
 
 Shared schemas use explicit `schemaVersion`, `rulesetVersion`, stable string IDs, ordered arrays, UTC timestamps, and JSON. SwiftData objects are adapter types rather than shared domain models.
 

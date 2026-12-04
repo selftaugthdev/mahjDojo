@@ -8,9 +8,9 @@ Documentation, risk/rules/licensing baseline, modular contracts, design tokens, 
 
 Inventory/conservation, deterministic initialization, Charleston/courtesy mechanics, draw/discard/claims, structural exposures, verified joker mechanics, legal actions, restricted player projections, snapshots, replay, and portable fixtures. Accepted by the Phase 1A criteria and documented verification matrix; no claim of full official compliance.
 
-## Phase 1B — Hand evaluation and validation
+## Phase 1B — Hand evaluation and validation (current)
 
-Original practice pattern grammar/provider, full hand-to-pattern compatibility, concealed/exposed restrictions, Phase 1A validator integration, scoring, and expert-reviewed fixtures. No official annual dataset without license.
+Original practice pattern grammar/provider, exact and partial hand-to-pattern compatibility, concealed/exposed restrictions, Phase 1A validator integration, educational scoring metadata, visibility-bounded availability, contribution analysis, and portable fixtures. No official annual dataset without license. Expert review remains a release gate.
 
 ## Phase 2A — Computer opponents
 

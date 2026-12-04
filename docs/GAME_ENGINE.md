@@ -30,6 +30,10 @@ Transitions happen only via `GameAction → validation → [GameEvent] → GameS
 
 `PlayerVisibleState` contains the viewer's hand and pending pass, opponent counts/exposures, public discards, wall count, public phase, and the viewer's legal actions. It omits future wall order, opponent identities, and other players' pending selections.
 
+## Phase 1B integration
+
+`AmericanGameEngine.educationalPractice()` explicitly injects `EducationalWinningHandValidator`, backed by the original `mahjdojo-educational-practice-v1` dataset. A valid 14-tile practice hand produces a deterministic Mahjong completion event; invalid declarations are rejected before state mutation. The default initializer still uses `NoWinningHandValidator`, so missing, invalid, or unauthorized datasets cannot enable winning declarations accidentally.
+
 ## Phase 1A status
 
 Implemented: inventory validation, deterministic deal, state transitions, Charleston/courtesy policy, turns, claims, structural exposure validation, joker exchanges, centralized legal-action descriptors, projections, serialization, compatibility checks, and replay. Full winning-pattern compatibility/scoring, dead-hand penalties, blind passing, and official-card data remain outside Phase 1A.

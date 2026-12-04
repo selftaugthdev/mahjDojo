@@ -16,7 +16,7 @@ Therefore:
 
 Development uses independently authored, counsel-reviewed educational patterns identified as `american-practice`. Practice patterns must be created without consulting a current annual card and stored with author/date/provenance.
 
-Phase 1A contains no winning pattern collection. Its test-only winning validator returns a synthetic identifier solely to exercise claim priority and state completion. It is not a hand definition and cannot ship as official content. The production validator rejects all Mahjong declarations until Phase 1B provides independently authored practice patterns.
+Phase 1A contained no winning pattern collection. Phase 1B adds an explicit `AmericanGameEngine.educationalPractice()` opt-in backed only by independently authored practice patterns. No annual-card data, layout, notation, or inferred combination is included; the default validator still rejects all declarations.
 
 ## Other rights and compliance
 

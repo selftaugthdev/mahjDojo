@@ -33,8 +33,11 @@ Status vocabulary is fixed: **Officially verified**, **Supported by secondary so
 | JOKER-003 | Matching natural tile exchanges for exposed joker on own turn after draw/claim and before discard | [AMJA joker exchange](https://guide.americanmahjonggassociation.com/how-to-play-american-mah-jongg/jokers-and-joker-exchange/), accessed 2026-12-03 | Supported by secondary sources | Implemented during `awaitingDiscard` | Joker exchange tests | Dead-hand/locked-exposure/multiple-exchange edges unresolved |
 | WIN-001 | Winning declaration must match an authorized pattern | Official annual-card model confirmed by NMJL overview | Officially verified | Injected validator; default rejects all | Validator/priority tests | Full evaluation is Phase 1B; no annual dataset licensed |
 | DEAD-001 | Dead-hand declarations and penalties | Detailed official source not available | Unresolved | Not implemented | N/A | Requires rulebook and expert review |
+| WIN-002 | A winning hand contains exactly 14 tiles | [AMJA FAQ](https://www.americanmahjonggassociation.com/faq), accessed 2026-12-04 | Supported by secondary sources | Dataset validator and exact solver | HandEvaluationTests | Official primary text not supplied |
+| JOKER-004 | Jokers are not used in singles or pairs | [AMJA FAQ](https://www.americanmahjonggassociation.com/faq), accessed 2026-12-04 | Supported by secondary sources | Group joker policy and exact allocation | Joker allocation tests | Annual-card exceptions remain unavailable |
+| PAT-001 | Educational pattern groups must resolve to 14 tiles | MahjDojo schema and original practice policy | Educational practice convention | Dataset validation | Grammar/provider tests | Not an official card rule |
+| PAT-002 | Pattern provenance and license status gate provider loading | MahjDojo legal policy | Educational practice convention | JSON provider validation; official provenance rejected by practice evaluator | Dataset validation tests | Written license contract required before official provider |
 
 ## Source limitation
 
 The official site confirms authority, product versions, and high-level distinguishing mechanics. It does not expose the current detailed rulebook online. Secondary pages that quote page numbers are useful evidence but remain secondary until MahjDojo lawfully acquires and reviews the 2024 instruction book and applicable bulletins or receives written NMJL clarification.
-
