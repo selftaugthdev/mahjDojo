@@ -31,7 +31,7 @@
 - Phase 1A baseline before changes: 35 tests passed; 50 seeds, 26,050 actions, 31,300 events, zero invariant failures.
 - Phase 1B focused suite: 10 tests passed with zero failures, including XCTest exact-evaluation benchmark.
 - Observed exact benchmark: 0.007 seconds average over 10 measured iterations on the managed Apple Silicon development host; see `HAND_EVALUATION_BENCHMARKS.md`.
-- Full Swift package suite: 45 tests passed with zero failures (35 Phase 1A regression tests plus 10 Phase 1B tests).
+- Full Swift package suite: 46 tests passed with zero failures (35 Phase 1A regression tests plus 11 Phase 1B tests).
 - `xcodegen generate`: passed.
 - Generic iOS Simulator build: passed with `CODE_SIGNING_ALLOWED=NO` (`** BUILD SUCCEEDED **`). Warnings were the expected App Intents metadata skip and a simulator runtime duplicate-class diagnostic.
 
